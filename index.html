@@ -1,63 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101916">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Habit Tracker">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./style.css">
-  <title>Habit Tracker</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Habit Journey">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css">
+<title>Habit Journey</title>
 </head>
 <body>
-  <main class="app">
-    <header class="top">
-      <div><p class="eyebrow">SMALL STEPS, EVERY DAY</p><h1>My Habits</h1><p id="todayLabel" class="muted"></p></div>
-      <div class="mark" aria-hidden="true">✓</div>
-    </header>
-
-    <section class="progress panel">
-      <div class="progress-head"><div><span class="eyebrow">DAILY PROGRESS</span><div class="big" id="progressPct">0%</div></div><div class="count"><strong id="progressCount">0 / 0</strong><span class="muted">completed</span></div></div>
-      <div class="track"><div id="progressBar" class="bar"></div></div>
-      <p id="progressMessage" class="muted small">A little progress is still progress.</p>
-    </section>
-
-    <section class="panel calendar-panel">
-      <div class="section-head"><div><span class="eyebrow">YOUR HISTORY</span><h2 id="periodTitle">This week</h2></div>
-        <div class="switch"><button id="weekTab" class="active">Week</button><button id="monthTab">Month</button></div>
-      </div>
-      <div id="weekCalendar" class="week-grid"></div>
-      <div id="monthCalendar" class="month-grid hidden"></div>
-      <div class="legend"><span><i class="dot full"></i> All done</span><span><i class="dot partial"></i> Some done</span><span><i class="dot empty"></i> None</span></div>
-    </section>
-
-    <section class="habits-section">
-      <div class="section-head"><div><span class="eyebrow">DAILY CHECKLIST</span><h2 id="checklistTitle">Today</h2></div><button id="addOpen" class="add-btn">＋ Add habit</button></div>
-      <div id="habitList" class="habit-list"></div>
-      <div id="emptyState" class="empty hidden">No habits yet. Add one to get started.</div>
-    </section>
-
-    <section class="stats">
-      <div class="section-head"><div><span class="eyebrow">ZOOM OUT</span><h2>Consistency</h2></div></div>
-      <div class="stat-grid">
-        <article class="panel stat"><span class="muted">This week</span><strong id="weeklyPct">0%</strong><span id="weeklyCount" class="small muted">0 of 0 check-ins</span></article>
-        <article class="panel stat"><span class="muted">This month</span><strong id="monthlyPct">0%</strong><span id="monthlyCount" class="small muted">0 of 0 check-ins</span></article>
-      </div>
-      <div class="panel streak-panel"><h3>Current streaks</h3><div id="streakList"></div></div>
-    </section>
-    <footer><span>Your habits are saved on this device.</span><button id="exportBtn">Export backup</button></footer>
-  </main>
-
-  <dialog id="habitDialog">
-    <form method="dialog" id="habitForm">
-      <div class="dialog-head"><h2 id="dialogTitle">Add a habit</h2><button type="button" class="icon-btn" id="closeDialog" aria-label="Close">×</button></div>
-      <label for="habitName">Habit name</label><input id="habitName" maxlength="60" placeholder="e.g. Walk 8,000 steps" required>
-      <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancel</button><button class="primary" value="save">Save habit</button></div>
-    </form>
-  </dialog>
-  <script src="./app.js"></script>
-</body>
-</html>
+<main class="app">
+<header class="topbar"><div><div class="eyebrow">A LITTLE BETTER, OFTEN</div><h1 id="greeting">Your journey.</h1><p id="dateLine" class="muted"></p></div><div class="brand-mark">✳</div></header>
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow light">YOUR HABIT JOURNEY</div><h2>Progress, not perfection.</h2><p id="heroText">Every repetition is a vote for the person you're becoming.</p></div>
+  <div class="hero-orbit"><div class="orbit-inner"><strong id="overallDone">0</strong><span>repetitions</span></div></div>
+</section>
+<nav class="tabs" aria-label="Main navigation">
+<button class="tab active" data-view="today">Today</button><button class="tab" data-view="history">History</button><button class="tab" data-view="wins">Milestones</button><button class="tab" data-view="insights">Insights</button>
+</nav>
+<section id="view-today" class="view">
+ <div class="section-head"><div><div class="eyebrow">SHOW UP FOR YOURSELF</div><h2>Today's habits</h2></div><button id="addOpen" class="add-btn">＋ New habit</button></div>
+ <div id="habitList" class="habit-list"></div><div id="emptyState" class="empty hidden">Your next chapter starts with one habit.<br><button id="emptyAdd" class="text-btn">Create your first habit</button></div>
+</section>
+<section id="view-history" class="view hidden">
+ <div class="section-head"><div><div class="eyebrow">LOOK HOW FAR YOU'VE COME</div><h2>History</h2></div><div class="month-nav"><button id="prevMonth">‹</button><span id="monthTitle"></span><button id="nextMonth">›</button></div></div>
+ <div class="calendar panel"><div class="calendar-grid weekdays"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div id="monthGrid" class="calendar-grid"></div></div>
+ <p class="hint">Tap a day to see or update its check-ins.</p><div id="historyDay" class="history-day"></div>
+</section>
+<section id="view-wins" class="view hidden">
+ <div class="section-head"><div><div class="eyebrow">CELEBRATE THE REPS</div><h2>Milestones</h2></div></div>
+ <div id="milestoneList" class="milestone-list"></div>
+</section>
+<section id="view-insights" class="view hidden">
+ <div class="section-head"><div><div class="eyebrow">THE BIGGER PICTURE</div><h2>Your insights</h2></div></div>
+ <div class="stats-grid"><article class="stat-card"><span>All-time repetitions</span><strong id="statTotal">0</strong></article><article class="stat-card"><span>Active habits</span><strong id="statHabits">0</strong></article><article class="stat-card"><span>This week</span><strong id="statWeek">0%</strong></article><article class="stat-card"><span>This month</span><strong id="statMonth">0%</strong></article></div>
+ <div class="panel insight-panel"><h3>Habit progress</h3><div id="insightHabits"></div></div>
+ <div class="panel insight-panel"><h3>Consistency, not perfection</h3><p class="muted">A missed day doesn't erase what you've already done. Your total repetitions keep growing whenever you show up again.</p></div>
+ <button id="exportBtn" class="wide-secondary">Export a backup of my data</button>
+</section>
+<footer><span>Saved on this device · Your progress belongs to you.</span></footer>
+</main>
+<dialog id="habitDialog"><form id="habitForm">
+<div class="dialog-top"><div><div class="eyebrow">MAKE IT YOURS</div><h2 id="dialogTitle">Create a habit</h2></div><button type="button" id="closeDialog" class="close-btn">×</button></div>
+<label for="habitName">Habit name</label><input id="habitName" maxlength="55" placeholder="e.g. Read for 20 minutes" required>
+<label for="habitEmoji">Choose an icon</label><div id="emojiChoices" class="emoji-choices"></div>
+<label for="habitTarget">Repetition goal</label><div class="target-row"><input id="habitTarget" type="number" min="1" max="9999" value="60" required><span>completions</span></div>
+<p class="hint">60 is a starting goal, not a deadline or scientific rule. You can change it any time.</p>
+<div class="dialog-actions"><button type="button" id="cancelDialog" class="wide-secondary">Cancel</button><button class="primary">Save habit</button></div>
+</form></dialog>
+<script src="./app.js"></script>
+</body></html>
