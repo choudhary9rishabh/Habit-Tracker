@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101916">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Habit Tracker">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Habit Tracker</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div><p class="eyebrow">SMALL STEPS, EVERY DAY</p><h1>My Habits</h1><p id="todayLabel" class="muted"></p></div>
+      <div class="mark" aria-hidden="true">✓</div>
+    </header>
+
+    <section class="progress panel">
+      <div class="progress-head"><div><span class="eyebrow">DAILY PROGRESS</span><div class="big" id="progressPct">0%</div></div><div class="count"><strong id="progressCount">0 / 0</strong><span class="muted">completed</span></div></div>
+      <div class="track"><div id="progressBar" class="bar"></div></div>
+      <p id="progressMessage" class="muted small">A little progress is still progress.</p>
+    </section>
+
+    <section class="panel calendar-panel">
+      <div class="section-head"><div><span class="eyebrow">YOUR HISTORY</span><h2 id="periodTitle">This week</h2></div>
+        <div class="switch"><button id="weekTab" class="active">Week</button><button id="monthTab">Month</button></div>
+      </div>
+      <div id="weekCalendar" class="week-grid"></div>
+      <div id="monthCalendar" class="month-grid hidden"></div>
+      <div class="legend"><span><i class="dot full"></i> All done</span><span><i class="dot partial"></i> Some done</span><span><i class="dot empty"></i> None</span></div>
+    </section>
+
+    <section class="habits-section">
+      <div class="section-head"><div><span class="eyebrow">DAILY CHECKLIST</span><h2 id="checklistTitle">Today</h2></div><button id="addOpen" class="add-btn">＋ Add habit</button></div>
+      <div id="habitList" class="habit-list"></div>
+      <div id="emptyState" class="empty hidden">No habits yet. Add one to get started.</div>
+    </section>
+
+    <section class="stats">
+      <div class="section-head"><div><span class="eyebrow">ZOOM OUT</span><h2>Consistency</h2></div></div>
+      <div class="stat-grid">
+        <article class="panel stat"><span class="muted">This week</span><strong id="weeklyPct">0%</strong><span id="weeklyCount" class="small muted">0 of 0 check-ins</span></article>
+        <article class="panel stat"><span class="muted">This month</span><strong id="monthlyPct">0%</strong><span id="monthlyCount" class="small muted">0 of 0 check-ins</span></article>
+      </div>
+      <div class="panel streak-panel"><h3>Current streaks</h3><div id="streakList"></div></div>
+    </section>
+    <footer><span>Your habits are saved on this device.</span><button id="exportBtn">Export backup</button></footer>
+  </main>
+
+  <dialog id="habitDialog">
+    <form method="dialog" id="habitForm">
+      <div class="dialog-head"><h2 id="dialogTitle">Add a habit</h2><button type="button" class="icon-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <label for="habitName">Habit name</label><input id="habitName" maxlength="60" placeholder="e.g. Walk 8,000 steps" required>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancel</button><button class="primary" value="save">Save habit</button></div>
+    </form>
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
